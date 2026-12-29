@@ -1,5 +1,4 @@
 class Calculator:
-    # BUG 1: Mutable default list shares history across separate Calculator instances
     def __init__(self, precision: int = 2, history: list = []):
         self.precision = precision
         self.history = history
@@ -21,27 +20,22 @@ class Calculator:
         return self._record(f"{a} * {b}", res)
 
     def divide(self, a: float, b: float):
-        # BUG 2: Missing b == 0 guard (crashes with ZeroDivisionError instead of returning None)
-        # BUG 3: Does not round to self.precision
         res = a / b
         return self._record(f"{a} / {b}", res)
 
     def power(self, base: float, exp: int) -> float:
-        # BUG 4: Uses bitwise XOR '^' instead of exponentiation '**'
         res = round(base ^ exp, self.precision)
         return self._record(f"{base} ** {exp}", res)
 
     def percentage(self, part: float, whole: float):
         if whole == 0:
             return None
-        # BUG 5: Missing '* 100' (returns decimal ratio 0.25 instead of 25.0)
         res = round(part / whole, self.precision)
         return self._record(f"{part}% of {whole}", res)
 
     def factorial(self, n: int) -> int:
         if n < 0:
             raise ValueError("Factorial is undefined for negative numbers")
-        # BUG 6: range(1, n) stops at n - 1 instead of n (returns (n-1)! instead of n!)
         result = 1
         for i in range(1, n):
             result *= i
@@ -67,4 +61,4 @@ class Calculator:
 
 def divide(a: float, b: float):
     """Standalone helper used by external callers."""
-    return Calculator(precision=2).divide(a, b)
+    return Calculator(precision=2).divide(a, b)r(precision=2).divide(a, b)
