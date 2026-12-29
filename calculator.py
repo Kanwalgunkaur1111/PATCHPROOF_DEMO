@@ -61,4 +61,4 @@ class Calculator:
 
 def divide(a: float, b: float):
     """Standalone helper used by external callers."""
-    return Calculator(precision=2).divide(a, b)r(precision=2).divide(a, b)
+    return Calculator(precision=2).divide(a, b)
