@@ -1,7 +1,8 @@
 class Calculator:
-    def __init__(self, precision: int = 2, history: list = []):
+    def __init__(self, precision: int = 2, history: list = None):
         self.precision = precision
-        self.history = history
+        # Avoid mutable default argument sharing history across instances
+        self.history = [] if history is None else list(history)
 
     def _record(self, operation: str, result):
         self.history.append((operation, result))
@@ -20,24 +21,28 @@ class Calculator:
         return self._record(f"{a} * {b}", res)
 
     def divide(self, a: float, b: float):
+        if b == 0:
+            return self._record(f"{a} / {b}", None)
         res = a / b
-        return self._record(f"{a} / {b}", res)
+        return self._record(f"{a} / {b}", round(res, self.precision))
 
     def power(self, base: float, exp: int) -> float:
-        res = round(base ^ exp, self.precision)
+        # Use exponentiation operator ** instead of bitwise XOR ^
+        res = round(base ** exp, self.precision)
         return self._record(f"{base} ** {exp}", res)
 
     def percentage(self, part: float, whole: float):
         if whole == 0:
             return None
-        res = round(part / whole, self.precision)
+        # Calculate percentage value
+        res = round((part / whole) * 100, self.precision)
         return self._record(f"{part}% of {whole}", res)
 
     def factorial(self, n: int) -> int:
         if n < 0:
             raise ValueError("Factorial is undefined for negative numbers")
         result = 1
-        for i in range(1, n):
+        for i in range(1, n + 1):
             result *= i
         return self._record(f"{n}!", result)
 
